@@ -25,9 +25,25 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Stage site under /ru/
+        run: |
+          mkdir -p _site/ru
+          cp -R dist/. _site/ru/
+          printf '%s\n' \
+            '<!doctype html>' \
+            '<html lang="ru">' \
+            '<head>' \
+            '<meta charset="UTF-8" />' \
+            '<meta http-equiv="refresh" content="0;url=ru/" />' \
+            '<title>Redirecting…</title>' \
+            "<script>location.replace('ru/')</script>" \
+            '</head>' \
+            '<body><p><a href="ru/">Открыть резюме</a></p></body>' \
+            '</html>' > _site/index.html
+          touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
