@@ -1,5 +1,0 @@
-{
-  "buildCommand": "NODE_OPTIONS=--openssl-legacy-provider npm run generate",
-  "outputDirectory": "dist"
-}
-
